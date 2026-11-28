@@ -128,7 +128,7 @@ export const exampleSections: ExampleSection[] = [
       {
         title: "OMIO",
         src: "/videos/creator/omio.MOV",
-        poster: "/videos/creator/omio-poster.png",
+        poster: "/videos/creator/omio-poster.jpg",
         format: "B-roll",
         language: "English",
         type: "Spec UGC",
