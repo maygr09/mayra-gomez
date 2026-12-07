@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Container from "@/components/layout/Container";
+import BrandStrip from "@/components/creator/BrandStrip";
 import CreatorPhotoFrame from "@/components/creator/CreatorPhotoFrame";
 import CreatorWaveDefs from "@/components/creator/CreatorWaveDefs";
 import ExampleSectionBlock from "@/components/creator/ExampleSectionBlock";
@@ -9,6 +10,7 @@ import ArrowLink from "@/components/ui/ArrowLink";
 import Button from "@/components/ui/Button";
 import {
   creatorAbout,
+  creatorBrands,
   creatorHeroPhotos,
   creatorIntro,
   creatorStats,
@@ -107,6 +109,8 @@ export default function CreatorHomePage() {
           </div>
         </Container>
       </section>
+
+      {creatorVisibility.homeBrands && <BrandStrip brands={creatorBrands} />}
 
       <section
         id="examples"

@@ -88,6 +88,7 @@ export const creatorAbout = {
 // Visibility switches. Hidden sections keep all their code and data; flip a
 // value to `true` when you have real content for it.
 export const creatorVisibility = {
+  homeBrands: true,
   homeStats: false,
   work: false,
   mediaKitNumbers: false,
@@ -148,6 +149,24 @@ export const exampleSections: ExampleSection[] = [
         type: "Spec UGC",
       },
     ],
+  },
+];
+
+export type Brand = {
+  name: string;
+  // File in /public. Spaces in the file name must be written as %20.
+  logo: string;
+  // Short line under the name, e.g. the brand's industry.
+  descriptor?: string;
+  href?: string;
+};
+
+// Brands shown as a logo strip on the Creator home.
+export const creatorBrands: Brand[] = [
+  {
+    name: "Oki",
+    descriptor: "Language Learning",
+    logo: "/images/logos/oki%20logo.png",
   },
 ];
 
