@@ -4,6 +4,7 @@ import BrandStrip from "@/components/creator/BrandStrip";
 import CreatorPhotoFrame from "@/components/creator/CreatorPhotoFrame";
 import CreatorWaveDefs from "@/components/creator/CreatorWaveDefs";
 import ExampleSectionBlock from "@/components/creator/ExampleSectionBlock";
+import VideoLoop from "@/components/creator/VideoLoop";
 import StatGrid from "@/components/creator/StatGrid";
 import BulletList from "@/components/projects/BulletList";
 import ArrowLink from "@/components/ui/ArrowLink";
@@ -98,19 +99,19 @@ export default function CreatorHomePage() {
             {creatorAbout.heading}
           </h2>
 
-          <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16">
-            <div className="space-y-4 text-lg leading-8 text-muted">
+          <div className="mt-10 grid grid-cols-1 items-center gap-10 md:grid-cols-[1.2fr_1fr] md:gap-16">
+            <div className="max-w-2xl space-y-4 text-lg leading-8 text-muted">
               {creatorAbout.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
 
-            <BulletList items={creatorAbout.facts} />
+            <div className="w-56 md:ml-auto">
+              <VideoLoop video={creatorAbout.video} />
+            </div>
           </div>
         </Container>
       </section>
-
-      {creatorVisibility.homeBrands && <BrandStrip brands={creatorBrands} />}
 
       <section
         id="examples"
@@ -137,6 +138,8 @@ export default function CreatorHomePage() {
           </Container>
         </section>
       )}
+
+      {creatorVisibility.homeBrands && <BrandStrip brands={creatorBrands} />}
 
       <section
         aria-labelledby="brands-get-heading"

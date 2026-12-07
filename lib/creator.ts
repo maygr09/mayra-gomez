@@ -78,11 +78,9 @@ export const creatorAbout = {
     "Hi, I'm May! A Mexico-based content creator with a background in software engineering and aviation, bringing a curious and practical perspective to digital storytelling.",
     "I create authentic, relatable content around apps, travel, lifestyle, and beauty, helping brands showcase how their products fit naturally into everyday life.",
   ],
-  facts: [
-    "Creating content in English and Spanish.",
-    "Background in software engineering and commercial aviation.",
-    "Content focused on technology, travel, lifestyle, and beauty.",
-  ],
+  // Shown inside the phone frame next to the text. Add `src` (an .mp4 in
+  // /public/videos/creator/) to play it in a muted loop.
+  video: { title: "About me" } as VideoExample,
 };
 
 // Visibility switches. Hidden sections keep all their code and data; flip a
