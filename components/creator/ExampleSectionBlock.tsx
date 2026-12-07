@@ -6,22 +6,22 @@ type ExampleSectionBlockProps = {
   section: ExampleSection;
 };
 
+// One column of the examples grid: title, short description and its own
+// carousel of videos.
 export default function ExampleSectionBlock({
   section,
 }: ExampleSectionBlockProps) {
   const { industry, description, videos } = section;
 
   return (
-    <div className="border-t border-foreground/10 py-12 first:border-t-0 first:pt-0">
+    <div className="min-w-0">
       <h3 className="font-headline text-2xl text-foreground md:text-3xl">
         {industry}
       </h3>
-      <p className="mt-2 max-w-xl text-base leading-7 text-muted">
-        {description}
-      </p>
+      <p className="mt-2 text-base leading-7 text-muted">{description}</p>
 
       <div className="mt-8">
-        <VideoCarousel showControls={videos.length > 4}>
+        <VideoCarousel showControls={videos.length > 1}>
           {videos.map((video) => (
             <li key={video.title}>
               <VideoLoop video={video} />

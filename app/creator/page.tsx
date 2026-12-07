@@ -123,7 +123,7 @@ export default function CreatorHomePage() {
             Examples
           </h2>
 
-          <div className="mt-12">
+          <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8 lg:gap-12">
             {exampleSections.map((section) => (
               <ExampleSectionBlock key={section.industry} section={section} />
             ))}

@@ -28,7 +28,7 @@ export default function VideoCarousel({
     <div>
       <ul
         ref={trackRef}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:gap-6 [&>li]:w-44 [&>li]:shrink-0 [&>li]:snap-start md:[&>li]:w-56"
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:gap-6 [&>li]:w-44 [&>li]:shrink-0 [&>li]:snap-start lg:[&>li]:w-56"
       >
         {children}
       </ul>
