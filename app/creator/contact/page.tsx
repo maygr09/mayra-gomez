@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "How to start a collaboration: send a brief, get a reply in 48 hours.",
 };
 
-const EMAIL = "mayrangelugc@gmail.com";
+const EMAIL = "mayrangelcugc@gmail.com";
 const SUBJECT = "Collaboration brief";
 const BODY = [
   "Brand:",
