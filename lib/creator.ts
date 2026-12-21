@@ -90,8 +90,8 @@ export const creatorAbout = {
   // Presentation video in the phone frame. English is the default (first);
   // the others appear in the selector under the frame. 
   videos: [
-    { code: "EN", language: "English", title: "Intro", src: "/videos/creator/presentation.MOV" },
-    { code: "ES", language: "Spanish", title: "Intro", src: "/videos/creator/presentacion.MOV" },
+    { code: "EN", language: "English", title: "Intro", src: "/videos/creator/presentation.MOV", poster: "/videos/creator/presentacion.png" },
+    { code: "ES", language: "Spanish", title: "Intro", src: "/videos/creator/presentacion.MOV", poster: "/videos/creator/presentacion.png" },
   ] as IntroVideo[],
 };
 
