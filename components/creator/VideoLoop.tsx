@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import PhoneFrame from "@/components/creator/PhoneFrame";
 import ArrowLink from "@/components/ui/ArrowLink";
 import type { VideoExample } from "@/lib/creator";
 
@@ -50,12 +51,7 @@ export default function VideoLoop({ video }: VideoLoopProps) {
 
   return (
     <figure>
-      <div className="relative rounded-[2rem] bg-black p-1.5">
-        <div
-          aria-hidden="true"
-          className="absolute left-1/2 top-3 z-10 h-4 w-1/3 -translate-x-1/2 rounded-full bg-black"
-        />
-        <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[1.625rem] bg-lavender-50">
+      <PhoneFrame>
         {src ? (
           <>
             <video
@@ -93,8 +89,7 @@ export default function VideoLoop({ video }: VideoLoopProps) {
             </span>
           </div>
         )}
-        </div>
-      </div>
+      </PhoneFrame>
 
       {(specs.length > 0 || href) && (
         <figcaption className="mt-3">

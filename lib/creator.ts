@@ -54,6 +54,15 @@ export type VideoExample = {
   type?: string;
 };
 
+export type IntroVideo = {
+  // Short label on the selector, e.g. "EN".
+  code: string;
+  language: string;
+  title: string;
+  src?: string;
+  poster?: string;
+};
+
 export type ExampleSection = {
   industry: string;
   description: string;
@@ -78,9 +87,12 @@ export const creatorAbout = {
     "Hi, I'm May! A Mexico-based content creator with a background in software engineering and aviation, bringing a curious and practical perspective to digital storytelling.",
     "I create authentic, relatable content around apps, travel, lifestyle, and beauty, helping brands showcase how their products fit naturally into everyday life.",
   ],
-  // Shown inside the phone frame next to the text. Add `src` (an .mp4 in
-  // /public/videos/creator/) to play it in a muted loop.
-  video: { title: "About me" } as VideoExample,
+  // Presentation video in the phone frame. English is the default (first);
+  // the others appear in the selector under the frame. 
+  videos: [
+    { code: "EN", language: "English", title: "Intro", src: "/videos/creator/presentation.MOV" },
+    { code: "ES", language: "Spanish", title: "Intro", src: "/videos/creator/presentacion.MOV" },
+  ] as IntroVideo[],
 };
 
 // Visibility switches. Hidden sections keep all their code and data; flip a

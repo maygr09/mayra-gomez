@@ -4,7 +4,7 @@ import BrandStrip from "@/components/creator/BrandStrip";
 import CreatorPhotoFrame from "@/components/creator/CreatorPhotoFrame";
 import CreatorWaveDefs from "@/components/creator/CreatorWaveDefs";
 import ExampleSectionBlock from "@/components/creator/ExampleSectionBlock";
-import VideoLoop from "@/components/creator/VideoLoop";
+import AboutVideo from "@/components/creator/AboutVideo";
 import StatGrid from "@/components/creator/StatGrid";
 import BulletList from "@/components/projects/BulletList";
 import ArrowLink from "@/components/ui/ArrowLink";
@@ -107,7 +107,7 @@ export default function CreatorHomePage() {
             </div>
 
             <div className="w-56 md:ml-auto">
-              <VideoLoop video={creatorAbout.video} />
+              <AboutVideo videos={creatorAbout.videos} />
             </div>
           </div>
         </Container>
