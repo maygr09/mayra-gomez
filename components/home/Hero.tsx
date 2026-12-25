@@ -5,7 +5,7 @@ export default function Hero() {
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="flex min-h-screen items-center"
+      className="flex min-h-screen items-center pb-16 pt-44 md:py-0"
     >
       <Container className="text-center">
         <p className="text-xs font-medium uppercase tracking-[0.35em] text-lavender-600">
