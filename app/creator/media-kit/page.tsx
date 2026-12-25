@@ -3,6 +3,7 @@ import Container from "@/components/layout/Container";
 import CaseStudySection from "@/components/projects/CaseStudySection";
 import BulletList from "@/components/projects/BulletList";
 import CreatorPageHeader from "@/components/creator/CreatorPageHeader";
+import RateRows from "@/components/creator/RateRows";
 import StatGrid from "@/components/creator/StatGrid";
 import ArrowLink from "@/components/ui/ArrowLink";
 import Button from "@/components/ui/Button";
@@ -11,7 +12,12 @@ import {
   creatorStats,
   creatorVisibility,
   platforms,
+  serviceAddOns,
   services,
+  servicesIncluded,
+  servicesNotes,
+  turnaroundExtras,
+  turnaroundNote,
 } from "@/lib/creator";
 
 export const metadata: Metadata = {
@@ -24,7 +30,7 @@ export default function MediaKitPage() {
     <>
       <CreatorPageHeader
         title="Media Kit"
-        subtitle="Everything a brand needs to decide: numbers, audience, services and starting rates."
+        subtitle="Everything a brand needs to decide: platforms, services, rates and turnaround."
       />
 
       <Container>
@@ -63,11 +69,15 @@ export default function MediaKitPage() {
         )}
 
         <CaseStudySection title="Services & rates">
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
+          <p className="text-xs uppercase tracking-[0.15em]">
+            Rates starting at · USD
+          </p>
+
+          <ul className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-4">
             {services.map((service) => (
               <li
                 key={service.title}
-                className="border border-foreground/10 p-8"
+                className="border border-foreground/10 p-6"
               >
                 <h3 className="text-lg font-medium text-foreground">
                   {service.title}
@@ -76,15 +86,32 @@ export default function MediaKitPage() {
                   {service.startingAt}
                 </p>
                 <p className="mt-1 text-xs uppercase tracking-[0.15em] text-muted">
-                  Turnaround · {service.turnaround}
+                  {service.turnaround}
                 </p>
-
-                <div className="mt-6 text-base leading-7">
-                  <BulletList items={service.deliverables} />
-                </div>
               </li>
             ))}
           </ul>
+
+          <p className="mt-8 font-medium text-foreground">
+            Every package includes
+          </p>
+          <div className="mt-2">
+            <BulletList items={servicesIncluded} />
+          </div>
+        </CaseStudySection>
+
+        <CaseStudySection title="Additional services">
+          <RateRows rows={serviceAddOns} />
+          <div className="mt-6 space-y-2 text-sm">
+            {servicesNotes.map((note) => (
+              <p key={note}>{note}</p>
+            ))}
+          </div>
+        </CaseStudySection>
+
+        <CaseStudySection title="Turnaround">
+          <RateRows rows={turnaroundExtras} />
+          <p className="mt-6 text-sm">{turnaroundNote}</p>
         </CaseStudySection>
 
         <section className="border-t border-foreground/10 py-12 pb-24 md:py-16 md:pb-32">

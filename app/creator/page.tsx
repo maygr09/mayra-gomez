@@ -4,6 +4,7 @@ import BrandStrip from "@/components/creator/BrandStrip";
 import CreatorPhotoFrame from "@/components/creator/CreatorPhotoFrame";
 import CreatorWaveDefs from "@/components/creator/CreatorWaveDefs";
 import ExampleSectionBlock from "@/components/creator/ExampleSectionBlock";
+import ResultCaseBlock from "@/components/creator/ResultCaseBlock";
 import AboutVideo from "@/components/creator/AboutVideo";
 import StatGrid from "@/components/creator/StatGrid";
 import BulletList from "@/components/projects/BulletList";
@@ -17,6 +18,7 @@ import {
   creatorStats,
   creatorVisibility,
   exampleSections,
+  resultCases,
   whatBrandsGet,
 } from "@/lib/creator";
 
@@ -49,6 +51,9 @@ export default function CreatorHomePage() {
             </div>
 
             <div className="max-w-2xl">
+              <p className="mb-4 text-xs font-medium uppercase tracking-[0.2em] text-lavender-600">
+                {creatorIntro.label}
+              </p>
               <h1 className="font-headline text-4xl text-foreground md:text-6xl">
                 {creatorIntro.headline}
               </h1>
@@ -82,7 +87,7 @@ export default function CreatorHomePage() {
 
               <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <Button href="/creator/contact">Work with me</Button>
-                <ArrowLink href="/creator/media-kit">View media kit</ArrowLink>
+                <ArrowLink href="/creator/media-kit">See rates</ArrowLink>
               </div>
             </div>
           </div>
@@ -113,6 +118,26 @@ export default function CreatorHomePage() {
         </Container>
       </section>
 
+      {creatorVisibility.provenResults && resultCases.length > 0 && (
+        <section
+          id="results"
+          aria-labelledby="creator-results-heading"
+          className={sectionClassName}
+        >
+          <Container>
+            <h2 id="creator-results-heading" className={headingClassName}>
+              Proven Results
+            </h2>
+
+            <div className="mt-12 space-y-16">
+              {resultCases.map((resultCase) => (
+                <ResultCaseBlock key={resultCase.id} resultCase={resultCase} />
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
       <section
         id="examples"
         aria-labelledby="creator-examples-heading"
@@ -120,7 +145,7 @@ export default function CreatorHomePage() {
       >
         <Container>
           <h2 id="creator-examples-heading" className={headingClassName}>
-            Examples
+            UGC Portfolio
           </h2>
 
           <div className="mt-12 grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8 lg:gap-12">
@@ -159,11 +184,12 @@ export default function CreatorHomePage() {
       <section aria-labelledby="creator-cta-heading" className={sectionClassName}>
         <Container>
           <h2 id="creator-cta-heading" className={headingClassName}>
-            Let&apos;s make something for your brand.
+            Let&apos;s work together.
           </h2>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Button href="/creator/contact">Work with me</Button>
+            <ArrowLink href="/creator/media-kit">See rates</ArrowLink>
             {creatorVisibility.work && (
               <ArrowLink href="/creator/work">See case studies</ArrowLink>
             )}
